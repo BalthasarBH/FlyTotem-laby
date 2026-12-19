@@ -1,21 +1,10 @@
 {
   "horstblocks_flytotem": {
     "settings": {
-      "name": "FlyTotem Warn",
+      "name": "FlyTotem",
       "enabled": {
         "name": "Aktiviert",
-        "description": "Aktiviert oder deaktiviert die Überwachung des Totems der Flugkraft."
-      },
-      "header": {
-        "warning": {
-          "name": "Warnung"
-        },
-        "controls": {
-          "name": "Steuerung"
-        },
-        "server": {
-          "name": "Server"
-        }
+        "description": "Aktiviert oder deaktiviert das Addon auf horstblocks.de."
       },
       "warningMode": {
         "name": "Warn-Modus",
@@ -27,7 +16,7 @@
       },
       "warningThreshold": {
         "name": "Warn-Schwellenwert",
-        "description": "Verbleibende Flugkraft (in Blöcken), ab der gewarnt wird."
+        "description": "Verbleibende Flugkraft, ab der gewarnt wird (max. die Hälfte der Totem-Kapazität)."
       },
       "warningSound": {
         "name": "Warnton",
@@ -41,17 +30,24 @@
           "experience_orb": "Erfahrungskugel"
         }
       },
+      "hideServerFlightText": {
+        "name": "Server-Actionbar ausblenden",
+        "description": "Blendet die serverseitige \"Flugkraft:\"-Actionbar von horstblocks.de aus, um doppelte Anzeigen zu vermeiden."
+      },
       "autofillHotkey": {
         "name": "Autofill-Hotkey",
         "description": "Taste, um /totem fill auszuführen, wenn ein Totem der Flugkraft in der Nebenhand liegt (unbelegt = deaktiviert)."
-      },
-      "onlyOnHorstBlocks": {
-        "name": "Nur auf horstblocks.de",
-        "description": "Beschränkt die Überwachung auf Verbindungen zu horstblocks.de."
+      }
+    },
+    "hudWidget": {
+      "flytotem_charge": {
+        "name": "Totem der Flugkraft",
+        "display": "Flugkraft: %s / %s"
       }
     },
     "warning": {
-      "low_charge": "Dein Totem ist unter %s gefallen!"
+      "low_charge": "Dein Totem ist unter %s gefallen!",
+      "subtitle": "Flugkraft knapp (%s)"
     }
   }
 }

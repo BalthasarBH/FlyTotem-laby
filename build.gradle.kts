@@ -24,7 +24,7 @@ labyMod {
 
     addonInfo {
         namespace = "horstblocks_flytotem"
-        displayName = "FlyTotem Warn"
+        displayName = "FlyTotem"
         author = "BalthasarBH"
         description = "Warns you when your Totem of Flight (Totem der Flugkraft) on horstblocks.de runs low on charge."
         minecraftVersion = "*"

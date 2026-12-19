@@ -42,7 +42,7 @@ public class FlyTotemKeyListener {
       return;
     }
 
-    if (config.onlyOnHorstBlocks().get() && !HorstBlocksServerCheck.isOnHorstBlocks()) {
+    if (!HorstBlocksServerCheck.isOnHorstBlocks()) {
       return;
     }
 

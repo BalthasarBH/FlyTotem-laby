@@ -1,21 +1,10 @@
 {
   "horstblocks_flytotem": {
     "settings": {
-      "name": "FlyTotem Warn",
+      "name": "FlyTotem",
       "enabled": {
         "name": "Enabled",
-        "description": "Enables or disables the FlyTotem charge monitor."
-      },
-      "header": {
-        "warning": {
-          "name": "Warning"
-        },
-        "controls": {
-          "name": "Controls"
-        },
-        "server": {
-          "name": "Server"
-        }
+        "description": "Enables or disables the addon on horstblocks.de."
       },
       "warningMode": {
         "name": "Warning Mode",
@@ -27,7 +16,7 @@
       },
       "warningThreshold": {
         "name": "Warning Threshold",
-        "description": "Remaining flight charge (in blocks) at which the warning triggers."
+        "description": "Remaining flight power at which the warning triggers (max. half of totem capacity)."
       },
       "warningSound": {
         "name": "Warning Sound",
@@ -41,17 +30,24 @@
           "experience_orb": "Experience Orb"
         }
       },
+      "hideServerFlightText": {
+        "name": "Hide Server Actionbar",
+        "description": "Hides the server-side \"Flugkraft:\" actionbar on horstblocks.de to avoid duplicate overlays."
+      },
       "autofillHotkey": {
         "name": "Autofill Hotkey",
         "description": "Key to send /totem fill while holding a FlyTotem in your off-hand (leave unbound to disable)."
-      },
-      "onlyOnHorstBlocks": {
-        "name": "Only on horstblocks.de",
-        "description": "Restricts monitoring to connections on horstblocks.de."
+      }
+    },
+    "hudWidget": {
+      "flytotem_charge": {
+        "name": "FlyTotem Charge",
+        "display": "Flight Power: %s / %s"
       }
     },
     "warning": {
-      "low_charge": "Your totem has dropped below %s!"
+      "low_charge": "Your totem has dropped below %s!",
+      "subtitle": "Flight power low (%s)"
     }
   }
 }

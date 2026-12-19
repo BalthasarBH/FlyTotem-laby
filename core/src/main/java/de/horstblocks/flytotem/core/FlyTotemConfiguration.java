@@ -10,7 +10,6 @@ import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.Switc
 import net.labymod.api.client.gui.screen.widget.widgets.input.dropdown.DropdownWidget.DropdownSetting;
 import net.labymod.api.configuration.loader.annotation.ConfigName;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
-import net.labymod.api.configuration.settings.annotation.SettingSection;
 
 @ConfigName("settings")
 public class FlyTotemConfiguration extends AddonConfig {
@@ -18,23 +17,20 @@ public class FlyTotemConfiguration extends AddonConfig {
   @SwitchSetting
   private final ConfigProperty<Boolean> enabled = new ConfigProperty<>(true);
 
-  @SettingSection("warning")
   @DropdownSetting
   private final ConfigProperty<WarningMode> warningMode = new ConfigProperty<>(WarningMode.CHAT);
 
-  @SliderSetting(min = 50.0F, max = 500.0F, steps = 50.0F)
+  @SliderSetting(min = 10.0F, max = 500.0F, steps = 10.0F)
   private final ConfigProperty<Integer> warningThreshold = new ConfigProperty<>(100);
 
   @DropdownSetting
   private final ConfigProperty<WarningSound> warningSound = new ConfigProperty<>(WarningSound.PLING);
 
-  @SettingSection("controls")
+  @SwitchSetting
+  private final ConfigProperty<Boolean> hideServerFlightText = new ConfigProperty<>(true);
+
   @KeyBindSetting
   private final ConfigProperty<Key> autofillHotkey = new ConfigProperty<>(Key.NONE);
-
-  @SettingSection("server")
-  @SwitchSetting
-  private final ConfigProperty<Boolean> onlyOnHorstBlocks = new ConfigProperty<>(false);
 
   @Override
   public ConfigProperty<Boolean> enabled() {
@@ -53,11 +49,11 @@ public class FlyTotemConfiguration extends AddonConfig {
     return this.warningSound;
   }
 
-  public ConfigProperty<Key> autofillHotkey() {
-    return this.autofillHotkey;
+  public ConfigProperty<Boolean> hideServerFlightText() {
+    return this.hideServerFlightText;
   }
 
-  public ConfigProperty<Boolean> onlyOnHorstBlocks() {
-    return this.onlyOnHorstBlocks;
+  public ConfigProperty<Key> autofillHotkey() {
+    return this.autofillHotkey;
   }
 }
