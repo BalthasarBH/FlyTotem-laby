@@ -1,0 +1,34 @@
+{
+  "horstblocks_flytotem": {
+    "settings": {
+      "name": "FlyTotem Warn",
+      "enabled": {
+        "name": "Aktiviert",
+        "description": "Aktiviert oder deaktiviert die Überwachung des Totems der Flugkraft."
+      },
+      "warningThreshold": {
+        "name": "Warn-Schwellenwert",
+        "description": "Verbleibende Flugkraft (in Blöcken), ab der gewarnt wird."
+      },
+      "soundEnabled": {
+        "name": "Warnton",
+        "description": "Spielt zusätzlich zur Actionbar-Warnung einen Signalton ab."
+      },
+      "onlyOnHorstBlocks": {
+        "name": "Nur auf horstblocks.de",
+        "description": "Beschränkt die Überwachung auf Verbindungen zu horstblocks.de."
+      },
+      "enableAutofillHotkey": {
+        "name": "Autofill-Hotkey aktivieren",
+        "description": "Ermöglicht das Nachfüllen des Totems der Flugkraft in der Nebenhand per Tastendruck (/totem fill)."
+      },
+      "autofillHotkey": {
+        "name": "Autofill-Hotkey",
+        "description": "Taste, um /totem fill auszuführen, wenn ein Totem der Flugkraft in der Nebenhand liegt."
+      }
+    },
+    "warning": {
+      "low_charge": "Flugkraft niedrig! (%s / %s)"
+    }
+  }
+}
