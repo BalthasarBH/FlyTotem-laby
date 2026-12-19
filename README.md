@@ -2,7 +2,7 @@
 
 LabyMod 4 Addon für **horstblocks.de** (Minecraft **1.21.11 – 26.3**).
 
-Überwacht das **Totem der Flugkraft** in der Nebenhand (`minecraft:totem_of_undying` mit `horstblocks:tool = "fly_totem"`) und warnt den Spieler einmalig per Actionbar (und optionalem Warnton), sobald die verbleibende Flugkraft (`horstblocks:fly_charge`) den konfigurierten Schwellenwert unterschreitet.
+Überwacht das **Totem der Flugkraft** in der Nebenhand (`minecraft:totem_of_undying` mit `horstblocks:tool = "fly_totem"`) und warnt den Spieler einmalig per Chat-Nachricht oder Minecraft-Subtitle (plus wählbarem Warnton), sobald die verbleibende Flugkraft (`horstblocks:fly_charge`) den konfigurierten Schwellenwert unterschreitet.
 
 ## Funktionen
 
@@ -11,10 +11,11 @@ LabyMod 4 Addon für **horstblocks.de** (Minecraft **1.21.11 – 26.3**).
 - **Anti-Spam:** Warnt pro Unterschreitung genau einmal, bis das Totem wieder über den Schwellenwert aufgeladen wurde.
 - **Konfigurierbar in den LabyMod-Einstellungen:**
   - Addon aktivieren/deaktivieren (`enabled`)
+  - Warn-Modus: **Chat** (`FlyTotem » Dein Totem ist unter ... gefallen!`) oder **Subtitle** (`warningMode`)
   - Warn-Schwellenwert: `50` bis `500` in `50`er-Schritten (Standard: `100`)
-  - Optionaler Warnton (`soundEnabled`)
+  - Wählbarer Warnton (`warningSound`: Kein Ton, Pling, Glocke, Amboss, Level-Up, Erfahrungskugel)
+  - Optionaler Autofill-Hotkey (`autofillHotkey`, standardmäßig unbelegt, sendet `/totem fill`)
   - Optionaler Server-Filter für `horstblocks.de` (`onlyOnHorstBlocks`)
-  - Optionaler Autofill-Hotkey (`enableAutofillHotkey` & `autofillHotkey` zum Ausführen von `/totem fill`)
 - **Mehrsprachig:** Deutsch (`de_de.json`) und Englisch (`en_us.json`).
 
 ## Build

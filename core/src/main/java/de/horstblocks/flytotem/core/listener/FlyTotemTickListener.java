@@ -2,15 +2,18 @@ package de.horstblocks.flytotem.core.listener;
 
 import de.horstblocks.flytotem.core.FlyTotemConfiguration;
 import de.horstblocks.flytotem.core.FlyTotemWarnAddon;
+import de.horstblocks.flytotem.core.config.WarningMode;
+import de.horstblocks.flytotem.core.config.WarningSound;
 import de.horstblocks.flytotem.core.totem.FlyTotemData;
 import de.horstblocks.flytotem.core.totem.FlyTotemParser;
 import de.horstblocks.flytotem.core.util.HorstBlocksServerCheck;
 import net.labymod.api.Laby;
 import net.labymod.api.client.Minecraft;
+import net.labymod.api.client.chat.Title;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
+import net.labymod.api.client.component.format.TextDecoration;
 import net.labymod.api.client.entity.player.ClientPlayer;
-import net.labymod.api.client.resources.ResourceLocation;
 import net.labymod.api.client.world.item.ItemStack;
 import net.labymod.api.event.Phase;
 import net.labymod.api.event.Subscribe;
@@ -19,14 +22,12 @@ import net.labymod.api.event.client.network.server.ServerDisconnectEvent;
 
 /**
  * Monitors the player's off-hand item every few client ticks and emits a one-time
- * actionbar (and optional sound) warning when the FlyTotem charge drops to or below
- * the configured threshold.
+ * chat or subtitle warning (plus selectable sound) when the FlyTotem charge drops
+ * to or below the configured threshold.
  */
 public class FlyTotemTickListener {
 
   private static final int CHECK_INTERVAL_TICKS = 4;
-  private static final ResourceLocation WARNING_SOUND =
-      ResourceLocation.create("minecraft", "block.note_block.pling");
 
   private final FlyTotemWarnAddon addon;
   private int tickCounter;
@@ -80,7 +81,7 @@ public class FlyTotemTickListener {
 
     if (!this.warned) {
       this.warned = true;
-      this.sendWarning(minecraft, config, charge, totemData.capacity());
+      this.sendWarning(minecraft, config, threshold, totemData.capacity());
     }
   }
 
@@ -93,19 +94,37 @@ public class FlyTotemTickListener {
   private void sendWarning(
       Minecraft minecraft,
       FlyTotemConfiguration config,
-      int charge,
+      int threshold,
       int capacity
   ) {
-    Component message = Component.translatable(
-        "horstblocks_flytotem.warning.low_charge",
-        NamedTextColor.RED,
-        Component.text(String.valueOf(charge), NamedTextColor.GOLD),
-        Component.text(String.valueOf(capacity), NamedTextColor.YELLOW)
-    );
-    minecraft.chatExecutor().displayActionBar(message);
+    String thresholdLabel = capacity > 0
+        ? Math.round((threshold * 100.0) / capacity) + "%"
+        : String.valueOf(threshold);
 
-    if (config.soundEnabled().get()) {
-      minecraft.sounds().playSound(WARNING_SOUND, 1.0F, 0.8F);
+    Component body = Component.translatable(
+        "horstblocks_flytotem.warning.low_charge",
+        NamedTextColor.YELLOW,
+        Component.text(thresholdLabel, NamedTextColor.YELLOW)
+    );
+
+    WarningMode mode = config.warningMode().get();
+    if (mode == WarningMode.SUBTITLE) {
+      Title.builder()
+          .title(Component.empty())
+          .subTitle(body)
+          .timing(5, 40, 10)
+          .show();
+    } else {
+      Component chatMessage = Component.text("F", NamedTextColor.GOLD, TextDecoration.BOLD)
+          .append(Component.text("lyTotem ", NamedTextColor.YELLOW, TextDecoration.BOLD))
+          .append(Component.text("» ", NamedTextColor.DARK_GRAY))
+          .append(body);
+      minecraft.chatExecutor().displayClientMessage(chatMessage);
+    }
+
+    WarningSound sound = config.warningSound().get();
+    if (sound != null && sound.location() != null) {
+      minecraft.sounds().playSound(sound.location(), 1.0F, sound.pitch());
     }
   }
 }

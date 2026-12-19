@@ -6,29 +6,52 @@
         "name": "Enabled",
         "description": "Enables or disables the FlyTotem charge monitor."
       },
+      "header": {
+        "warning": {
+          "name": "Warning"
+        },
+        "controls": {
+          "name": "Controls"
+        },
+        "server": {
+          "name": "Server"
+        }
+      },
+      "warningMode": {
+        "name": "Warning Mode",
+        "description": "Choose whether the warning is shown in chat or as a Minecraft subtitle.",
+        "entries": {
+          "chat": "Chat",
+          "subtitle": "Subtitle"
+        }
+      },
       "warningThreshold": {
         "name": "Warning Threshold",
         "description": "Remaining flight charge (in blocks) at which the warning triggers."
       },
-      "soundEnabled": {
+      "warningSound": {
         "name": "Warning Sound",
-        "description": "Plays a sound in addition to the actionbar warning."
+        "description": "Sound effect played when the warning triggers.",
+        "entries": {
+          "none": "None",
+          "pling": "Note Block (Pling)",
+          "bell": "Bell",
+          "anvil": "Anvil",
+          "level_up": "Level Up",
+          "experience_orb": "Experience Orb"
+        }
+      },
+      "autofillHotkey": {
+        "name": "Autofill Hotkey",
+        "description": "Key to send /totem fill while holding a FlyTotem in your off-hand (leave unbound to disable)."
       },
       "onlyOnHorstBlocks": {
         "name": "Only on horstblocks.de",
         "description": "Restricts monitoring to connections on horstblocks.de."
-      },
-      "enableAutofillHotkey": {
-        "name": "Enable Autofill Hotkey",
-        "description": "Allows refilling the FlyTotem in your off-hand via a hotkey (/totem fill)."
-      },
-      "autofillHotkey": {
-        "name": "Autofill Hotkey",
-        "description": "Key to send /totem fill while holding a FlyTotem in your off-hand."
       }
     },
     "warning": {
-      "low_charge": "Low FlyTotem charge! (%s / %s)"
+      "low_charge": "Your totem has dropped below %s!"
     }
   }
 }

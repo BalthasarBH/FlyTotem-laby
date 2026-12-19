@@ -6,29 +6,52 @@
         "name": "Aktiviert",
         "description": "Aktiviert oder deaktiviert die Überwachung des Totems der Flugkraft."
       },
+      "header": {
+        "warning": {
+          "name": "Warnung"
+        },
+        "controls": {
+          "name": "Steuerung"
+        },
+        "server": {
+          "name": "Server"
+        }
+      },
+      "warningMode": {
+        "name": "Warn-Modus",
+        "description": "Wähle aus, ob die Warnung im Chat oder als Minecraft-Subtitle angezeigt wird.",
+        "entries": {
+          "chat": "Chat",
+          "subtitle": "Subtitle"
+        }
+      },
       "warningThreshold": {
         "name": "Warn-Schwellenwert",
         "description": "Verbleibende Flugkraft (in Blöcken), ab der gewarnt wird."
       },
-      "soundEnabled": {
+      "warningSound": {
         "name": "Warnton",
-        "description": "Spielt zusätzlich zur Actionbar-Warnung einen Signalton ab."
+        "description": "Soundeffekt, der bei einer Warnung abgespielt wird.",
+        "entries": {
+          "none": "Kein Ton",
+          "pling": "Notenblock (Pling)",
+          "bell": "Glocke",
+          "anvil": "Amboss",
+          "level_up": "Level-Up",
+          "experience_orb": "Erfahrungskugel"
+        }
+      },
+      "autofillHotkey": {
+        "name": "Autofill-Hotkey",
+        "description": "Taste, um /totem fill auszuführen, wenn ein Totem der Flugkraft in der Nebenhand liegt (unbelegt = deaktiviert)."
       },
       "onlyOnHorstBlocks": {
         "name": "Nur auf horstblocks.de",
         "description": "Beschränkt die Überwachung auf Verbindungen zu horstblocks.de."
-      },
-      "enableAutofillHotkey": {
-        "name": "Autofill-Hotkey aktivieren",
-        "description": "Ermöglicht das Nachfüllen des Totems der Flugkraft in der Nebenhand per Tastendruck (/totem fill)."
-      },
-      "autofillHotkey": {
-        "name": "Autofill-Hotkey",
-        "description": "Taste, um /totem fill auszuführen, wenn ein Totem der Flugkraft in der Nebenhand liegt."
       }
     },
     "warning": {
-      "low_charge": "Flugkraft niedrig! (%s / %s)"
+      "low_charge": "Dein Totem ist unter %s gefallen!"
     }
   }
 }

@@ -33,7 +33,7 @@ public class FlyTotemKeyListener {
     }
 
     FlyTotemConfiguration config = this.addon.configuration();
-    if (!config.enabled().get() || !config.enableAutofillHotkey().get()) {
+    if (!config.enabled().get()) {
       return;
     }
 
