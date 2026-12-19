@@ -1,31 +1,41 @@
-# FlyTotem Warn
+<div align="center">
 
-LabyMod 4 Addon für **horstblocks.de** (Minecraft **1.21.11 – 26.3**).
+<!-- Falls du ein Banner hast, speichere es als .github/banner.png und entferne die Kommentar-Zeichen:
+<img src=".github/banner.png" alt="FlyTotem Banner" width="100%" />
+-->
 
-Überwacht das **Totem der Flugkraft** in der Nebenhand (`minecraft:totem_of_undying` mit `horstblocks:tool = "fly_totem"`) und warnt den Spieler einmalig per Chat-Nachricht oder Minecraft-Subtitle (plus wählbarem Warnton), sobald die verbleibende Flugkraft (`horstblocks:fly_charge`) den konfigurierten Schwellenwert unterschreitet.
+# 🪶 FlyTotem
 
-## Funktionen
+**Dein Sicherheitsnetz für das Totem der Flugkraft auf `horstblocks.de`.**
 
-- **Data-Component-Erkennung:** Liest `minecraft:custom_data` -> `PublicBukkitValues` über die offizielle LabyMod 4 `DataComponentContainer`-API aus (ohne Reflection, ohne Streams, komplett versionsunabhängig).
-- **Lore-Fallback:** Erkennt alternativ `"Flugkraft: <charge> / <capacity>"` in der Item-Lore.
-- **Anti-Spam:** Warnt pro Unterschreitung genau einmal, bis das Totem wieder über den Schwellenwert aufgeladen wurde.
-- **Konfigurierbar in den LabyMod-Einstellungen:**
-  - Addon aktivieren/deaktivieren (`enabled`)
-  - Warn-Modus: **Chat** (`FlyTotem » Dein Totem ist unter ... gefallen!`) oder **Subtitle** (`warningMode`)
-  - Warn-Schwellenwert: `50` bis `500` in `50`er-Schritten (Standard: `100`)
-  - Wählbarer Warnton (`warningSound`: Kein Ton, Pling, Glocke, Amboss, Level-Up, Erfahrungskugel)
-  - Optionaler Autofill-Hotkey (`autofillHotkey`, standardmäßig unbelegt, sendet `/totem fill`)
-  - Optionaler Server-Filter für `horstblocks.de` (`onlyOnHorstBlocks`)
-- **Mehrsprachig:** Deutsch (`de_de.json`) und Englisch (`en_us.json`).
+![Build](https://github.com/BalthasarBH/FlyTotem-laby/actions/workflows/build.yml/badge.svg)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11%20--%2026.3-brightgreen)
+![LabyMod](https://img.shields.io/badge/LabyMod-4-blue)
+![Server](https://img.shields.io/badge/Server-horstblocks.de-orange)
 
-## Build
+</div>
+
+---
+
+## ✨ Features
+
+* **Smarte NBT-Erkennung:** Liest `minecraft:custom_data` → `PublicBukkitValues` direkt über die offizielle LabyMod 4 `DataComponentContainer`-API (ohne Reflection, ohne Streams).
+* **Lore-Fallback:** Erkennt alternativ `"Flugkraft: <charge> / <capacity>"` in der Item-Lore.
+* **Kein Spam:** Warnt pro Unterschreitung genau einmal – erst wieder, nachdem das Totem über den Schwellenwert aufgeladen wurde.
+* **Voll konfigurierbar:**
+  * Addon aktivieren/deaktivieren (`enabled`)
+  * **Warn-Modus:** Chat (`FlyTotem » Dein Totem ist unter ... gefallen!`) oder Minecraft-Subtitle (`warningMode`)
+  * **Warnschwelle:** `50` bis `500` Blöcke in `50`er-Schritten (Standard: `100`)
+  * **Warnton:** Kein Ton, Pling, Glocke, Amboss, Level-Up oder Erfahrungskugel (`warningSound`)
+  * **Optionaler Autofill-Hotkey:** Standardmäßig unbelegt, sendet auf Tastendruck `/totem fill` (`autofillHotkey`)
+  * **Server-Filter:** Optional nur auf `horstblocks.de` aktiv (`onlyOnHorstBlocks`)
+* **Mehrsprachig:** Deutsch (`de_de.json`) und Englisch (`en_us.json`).
+
+## 🛠️ Build
 
 ```bash
+# Projekt bauen
 ./gradlew build
-```
 
-Für ein Release-JAR:
-
-```bash
+# Release-JAR erstellen
 ./gradlew createReleaseJar
-```
