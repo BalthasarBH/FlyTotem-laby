@@ -6,9 +6,33 @@ package de.horstblocks.flytotem.core.totem;
  */
 public final class FlyTotemTracker {
 
+  public static final int DEFAULT_MAX_THRESHOLD = 500;
+  public static final int MIN_THRESHOLD = 10;
+
   private volatile int currentCharge;
   private volatile int maxCapacity;
   private volatile boolean holdingTotem;
+
+  /**
+   * Computes the maximum allowed warning threshold (half of the totem capacity,
+   * rounded down to a multiple of 10, minimum 10).
+   */
+  public static int maxAllowedThreshold(int capacity) {
+    return capacity >= 20
+        ? Math.max(MIN_THRESHOLD, ((capacity / 2) / 10) * 10)
+        : DEFAULT_MAX_THRESHOLD;
+  }
+
+  /**
+   * Clamps {@code configuredThreshold} against {@link #maxAllowedThreshold(int)}
+   * when a valid capacity is known.
+   */
+  public static int effectiveThreshold(int configuredThreshold, int capacity) {
+    if (capacity < 20) {
+      return configuredThreshold;
+    }
+    return Math.min(configuredThreshold, maxAllowedThreshold(capacity));
+  }
 
   public void update(FlyTotemData data) {
     if (data == null) {

@@ -1,7 +1,7 @@
 package de.horstblocks.flytotem.core.listener;
 
 import de.horstblocks.flytotem.core.FlyTotemConfiguration;
-import de.horstblocks.flytotem.core.FlyTotemWarnAddon;
+import de.horstblocks.flytotem.core.FlyTotemAddon;
 import de.horstblocks.flytotem.core.util.HorstBlocksServerCheck;
 import java.util.regex.Pattern;
 import net.labymod.api.client.component.Component;
@@ -19,9 +19,9 @@ public class FlyTotemActionBarListener {
   private static final Pattern SERVER_FLIGHT_PATTERN =
       Pattern.compile("Flugkraft:\\s*\\d+\\s*/\\s*\\d+");
 
-  private final FlyTotemWarnAddon addon;
+  private final FlyTotemAddon addon;
 
-  public FlyTotemActionBarListener(FlyTotemWarnAddon addon) {
+  public FlyTotemActionBarListener(FlyTotemAddon addon) {
     this.addon = addon;
   }
 

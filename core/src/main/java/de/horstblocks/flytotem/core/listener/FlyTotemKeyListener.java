@@ -1,7 +1,7 @@
 package de.horstblocks.flytotem.core.listener;
 
 import de.horstblocks.flytotem.core.FlyTotemConfiguration;
-import de.horstblocks.flytotem.core.FlyTotemWarnAddon;
+import de.horstblocks.flytotem.core.FlyTotemAddon;
 import de.horstblocks.flytotem.core.totem.FlyTotemData;
 import de.horstblocks.flytotem.core.totem.FlyTotemParser;
 import de.horstblocks.flytotem.core.util.HorstBlocksServerCheck;
@@ -20,9 +20,9 @@ public class FlyTotemKeyListener {
 
   private static final String AUTOFILL_COMMAND = "/totem fill";
 
-  private final FlyTotemWarnAddon addon;
+  private final FlyTotemAddon addon;
 
-  public FlyTotemKeyListener(FlyTotemWarnAddon addon) {
+  public FlyTotemKeyListener(FlyTotemAddon addon) {
     this.addon = addon;
   }
 

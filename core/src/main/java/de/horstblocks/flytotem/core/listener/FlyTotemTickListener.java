@@ -1,11 +1,12 @@
 package de.horstblocks.flytotem.core.listener;
 
+import de.horstblocks.flytotem.core.FlyTotemAddon;
 import de.horstblocks.flytotem.core.FlyTotemConfiguration;
-import de.horstblocks.flytotem.core.FlyTotemWarnAddon;
 import de.horstblocks.flytotem.core.config.WarningMode;
 import de.horstblocks.flytotem.core.config.WarningSound;
 import de.horstblocks.flytotem.core.totem.FlyTotemData;
 import de.horstblocks.flytotem.core.totem.FlyTotemParser;
+import de.horstblocks.flytotem.core.totem.FlyTotemTracker;
 import de.horstblocks.flytotem.core.util.HorstBlocksServerCheck;
 import net.labymod.api.Laby;
 import net.labymod.api.client.Minecraft;
@@ -29,11 +30,12 @@ public class FlyTotemTickListener {
 
   private static final int CHECK_INTERVAL_TICKS = 4;
 
-  private final FlyTotemWarnAddon addon;
+  private final FlyTotemAddon addon;
   private int tickCounter;
   private boolean warned;
+  private ItemStack lastOffHandSnapshot;
 
-  public FlyTotemTickListener(FlyTotemWarnAddon addon) {
+  public FlyTotemTickListener(FlyTotemAddon addon) {
     this.addon = addon;
   }
 
@@ -45,8 +47,7 @@ public class FlyTotemTickListener {
 
     FlyTotemConfiguration config = this.addon.configuration();
     if (!config.enabled().get()) {
-      this.warned = false;
-      this.addon.tracker().clear();
+      this.resetState();
       return;
     }
 
@@ -56,34 +57,32 @@ public class FlyTotemTickListener {
     }
 
     if (!HorstBlocksServerCheck.isOnHorstBlocks()) {
-      this.warned = false;
-      this.addon.tracker().clear();
+      this.resetState();
       return;
     }
 
     Minecraft minecraft = Laby.labyAPI().minecraft();
     ClientPlayer player = minecraft.getClientPlayer();
     if (player == null) {
-      this.warned = false;
-      this.addon.tracker().clear();
+      this.resetState();
       return;
     }
 
     ItemStack offHand = player.getOffHandItemStack();
-    FlyTotemData totemData = FlyTotemParser.parse(offHand);
-    this.addon.tracker().update(totemData);
-    if (totemData == null) {
+    FlyTotemTracker tracker = this.addon.tracker();
+    if (this.lastOffHandSnapshot == null || !ItemStack.matches(this.lastOffHandSnapshot, offHand)) {
+      this.lastOffHandSnapshot = offHand != null && !offHand.isAir() ? offHand.copy() : null;
+      FlyTotemData totemData = FlyTotemParser.parse(offHand);
+      tracker.update(totemData);
+    }
+
+    if (!tracker.isHoldingTotem()) {
       return;
     }
 
-    int capacity = totemData.capacity();
-    int configuredThreshold = config.warningThreshold().get();
-    int maxAllowed = capacity >= 20
-        ? Math.max(10, ((capacity / 2) / 10) * 10)
-        : configuredThreshold;
-    int threshold = Math.min(configuredThreshold, maxAllowed);
-
-    int charge = totemData.charge();
+    int capacity = tracker.maxCapacity();
+    int threshold = FlyTotemTracker.effectiveThreshold(config.warningThreshold().get(), capacity);
+    int charge = tracker.currentCharge();
     if (charge > threshold) {
       this.warned = false;
       return;
@@ -97,8 +96,13 @@ public class FlyTotemTickListener {
 
   @Subscribe
   public void onServerDisconnect(ServerDisconnectEvent event) {
-    this.warned = false;
     this.tickCounter = 0;
+    this.resetState();
+  }
+
+  private void resetState() {
+    this.warned = false;
+    this.lastOffHandSnapshot = null;
     this.addon.tracker().clear();
   }
 
@@ -123,7 +127,7 @@ public class FlyTotemTickListener {
           .show();
     } else {
       String thresholdLabel = capacity > 0
-          ? Math.round((threshold * 100.0) / capacity) + "%"
+          ? threshold + " (" + Math.round((threshold * 100.0) / capacity) + "%)"
           : String.valueOf(threshold);
 
       Component body = Component.translatable(

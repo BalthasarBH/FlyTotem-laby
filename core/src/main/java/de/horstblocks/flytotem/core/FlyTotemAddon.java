@@ -13,10 +13,7 @@ import net.labymod.api.configuration.settings.SettingHandler;
 import net.labymod.api.models.addon.annotation.AddonMain;
 
 @AddonMain
-public class FlyTotemWarnAddon extends LabyAddon<FlyTotemConfiguration> {
-
-  private static final float DEFAULT_MAX_THRESHOLD = 500.0F;
-  private static final float MIN_THRESHOLD = 10.0F;
+public class FlyTotemAddon extends LabyAddon<FlyTotemConfiguration> {
 
   private final FlyTotemTracker tracker = new FlyTotemTracker();
 
@@ -55,10 +52,9 @@ public class FlyTotemWarnAddon extends LabyAddon<FlyTotemConfiguration> {
 
       @Override
       public void initialized(Setting setting) {
-        int maxCapacity = FlyTotemWarnAddon.this.tracker.maxCapacity();
-        float maxSlider = maxCapacity >= 20
-            ? Math.max(MIN_THRESHOLD, ((maxCapacity / 2) / 10) * 10.0F)
-            : DEFAULT_MAX_THRESHOLD;
+        float maxSlider = FlyTotemTracker.maxAllowedThreshold(
+            FlyTotemAddon.this.tracker.maxCapacity()
+        );
 
         Widget[] widgets = setting.asElement().getWidgets();
         if (widgets == null) {
@@ -67,7 +63,7 @@ public class FlyTotemWarnAddon extends LabyAddon<FlyTotemConfiguration> {
 
         for (int i = 0; i < widgets.length; i++) {
           if (widgets[i] instanceof SliderWidget slider) {
-            slider.range(MIN_THRESHOLD, maxSlider);
+            slider.range(FlyTotemTracker.MIN_THRESHOLD, maxSlider);
             if (slider.getValue() > maxSlider) {
               slider.setValue(maxSlider);
             }

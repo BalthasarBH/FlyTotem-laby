@@ -2,10 +2,6 @@
   "horstblocks_flytotem": {
     "settings": {
       "name": "FlyTotem",
-      "enabled": {
-        "name": "Aktiviert",
-        "description": "Aktiviert oder deaktiviert das Addon auf horstblocks.de."
-      },
       "warningMode": {
         "name": "Warn-Modus",
         "description": "Wähle aus, ob die Warnung im Chat oder als Minecraft-Subtitle angezeigt wird.",
@@ -15,7 +11,7 @@
         }
       },
       "warningThreshold": {
-        "name": "Warn-Schwellenwert",
+        "name": "Warnschwelle",
         "description": "Verbleibende Flugkraft, ab der gewarnt wird (max. die Hälfte der Totem-Kapazität)."
       },
       "warningSound": {
@@ -31,8 +27,8 @@
         }
       },
       "hideServerFlightText": {
-        "name": "Server-Actionbar ausblenden",
-        "description": "Blendet die serverseitige \"Flugkraft:\"-Actionbar von horstblocks.de aus, um doppelte Anzeigen zu vermeiden."
+        "name": "Server-Anzeige ausblenden",
+        "description": "Blendet die serverseitige \"Flugkraft:\"-Actionbar auf horstblocks.de aus, um doppelte Anzeigen zu vermeiden."
       },
       "autofillHotkey": {
         "name": "Autofill-Hotkey",
@@ -41,8 +37,65 @@
     },
     "hudWidget": {
       "flytotem_charge": {
-        "name": "Totem der Flugkraft",
-        "display": "Flugkraft: %s / %s"
+        "name": "FlyTotem Widget",
+        "label": "Flugkraft",
+        "showIcon": {
+          "name": "Totem-Symbol",
+          "description": "Zeigt das Totem-Icon links im Widget an."
+        },
+        "customLabel": {
+          "name": "Anzeigetext",
+          "description": "Eigener Text statt \"Flugkraft\" (leer = Standard)."
+        },
+        "labelColor": {
+          "name": "Farbe: Text",
+          "description": "Farbe für den Anzeigetext (z. B. \"Flugkraft\")."
+        },
+        "valueColor": {
+          "name": "Farbe: Zahlenwert",
+          "description": "Farbe für die Flugkraft-Zahl (z. B. 932 / 1000)."
+        },
+        "dynamicLowColor": {
+          "name": "Zahl rot bei Warnung",
+          "description": "Färbt die Zahl rot, sobald die Warnschwelle erreicht ist."
+        },
+        "backgroundEnabled": {
+          "name": "Hintergrund",
+          "description": "Zeigt den dunklen Kasten hinter dem Widget an."
+        },
+        "backgroundColor": {
+          "name": "Farbe: Hintergrund",
+          "description": "Farbe und Transparenz des Hintergrunds."
+        },
+        "showProgressBar": {
+          "name": "Fortschrittsbalken",
+          "description": "Zeigt den Ladebalken unter dem Text an."
+        },
+        "barThickness": {
+          "name": "Balkendicke",
+          "description": "Höhe des Balkens in Pixeln."
+        },
+        "dynamicBarColor": {
+          "name": "Farbverlauf aktiv",
+          "description": "Färbt den Balken stufenlos von Voll bis zur Warnschwelle."
+        },
+        "barFullColor": {
+          "name": "Balken: Voll",
+          "description": "Farbe des Balkens bei vollem Totem."
+        },
+        "barEmptyColor": {
+          "name": "Balken: Warnschwelle",
+          "description": "Farbe des Balkens ab der eingestellten Warnschwelle."
+        },
+        "barColor": {
+          "name": "Balken: Feste Farbe",
+          "description": "Farbe des Balkens, wenn der Farbverlauf aus ist."
+        },
+        "resetToDefaults": {
+          "name": "Standard wiederherstellen",
+          "description": "Setzt alle Widget-Einstellungen auf den Standard zurück.",
+          "text": "Zurücksetzen"
+        }
       }
     },
     "warning": {

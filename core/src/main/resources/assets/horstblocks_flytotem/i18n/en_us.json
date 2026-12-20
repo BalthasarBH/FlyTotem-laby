@@ -2,52 +2,105 @@
   "horstblocks_flytotem": {
     "settings": {
       "name": "FlyTotem",
-      "enabled": {
-        "name": "Enabled",
-        "description": "Enables or disables the addon on horstblocks.de."
-      },
       "warningMode": {
-        "name": "Warning Mode",
-        "description": "Choose whether the warning is shown in chat or as a Minecraft subtitle.",
+        "name": "Warn-Modus",
+        "description": "Wähle aus, ob die Warnung im Chat oder als Minecraft-Subtitle angezeigt wird.",
         "entries": {
           "chat": "Chat",
           "subtitle": "Subtitle"
         }
       },
       "warningThreshold": {
-        "name": "Warning Threshold",
-        "description": "Remaining flight power at which the warning triggers (max. half of totem capacity)."
+        "name": "Warnschwelle",
+        "description": "Verbleibende Flugkraft, ab der gewarnt wird (max. die Hälfte der Totem-Kapazität)."
       },
       "warningSound": {
-        "name": "Warning Sound",
-        "description": "Sound effect played when the warning triggers.",
+        "name": "Warnton",
+        "description": "Soundeffekt, der bei einer Warnung abgespielt wird.",
         "entries": {
-          "none": "None",
-          "pling": "Note Block (Pling)",
-          "bell": "Bell",
-          "anvil": "Anvil",
-          "level_up": "Level Up",
-          "experience_orb": "Experience Orb"
+          "none": "Kein Ton",
+          "pling": "Notenblock (Pling)",
+          "bell": "Glocke",
+          "anvil": "Amboss",
+          "level_up": "Level-Up",
+          "experience_orb": "Erfahrungskugel"
         }
       },
       "hideServerFlightText": {
-        "name": "Hide Server Actionbar",
-        "description": "Hides the server-side \"Flugkraft:\" actionbar on horstblocks.de to avoid duplicate overlays."
+        "name": "Server-Anzeige ausblenden",
+        "description": "Blendet die serverseitige \"Flugkraft:\"-Actionbar auf horstblocks.de aus, um doppelte Anzeigen zu vermeiden."
       },
       "autofillHotkey": {
-        "name": "Autofill Hotkey",
-        "description": "Key to send /totem fill while holding a FlyTotem in your off-hand (leave unbound to disable)."
+        "name": "Autofill-Hotkey",
+        "description": "Taste, um /totem fill auszuführen, wenn ein Totem der Flugkraft in der Nebenhand liegt (unbelegt = deaktiviert)."
       }
     },
     "hudWidget": {
       "flytotem_charge": {
-        "name": "FlyTotem Charge",
-        "display": "Flight Power: %s / %s"
+        "name": "FlyTotem Widget",
+        "label": "Flugkraft",
+        "showIcon": {
+          "name": "Totem-Symbol",
+          "description": "Zeigt das Totem-Icon links im Widget an."
+        },
+        "customLabel": {
+          "name": "Anzeigetext",
+          "description": "Eigener Text statt \"Flugkraft\" (leer = Standard)."
+        },
+        "labelColor": {
+          "name": "Farbe: Text",
+          "description": "Farbe für den Anzeigetext (z. B. \"Flugkraft\")."
+        },
+        "valueColor": {
+          "name": "Farbe: Zahlenwert",
+          "description": "Farbe für die Flugkraft-Zahl (z. B. 932 / 1000)."
+        },
+        "dynamicLowColor": {
+          "name": "Zahl rot bei Warnung",
+          "description": "Färbt die Zahl rot, sobald die Warnschwelle erreicht ist."
+        },
+        "backgroundEnabled": {
+          "name": "Hintergrund",
+          "description": "Zeigt den dunklen Kasten hinter dem Widget an."
+        },
+        "backgroundColor": {
+          "name": "Farbe: Hintergrund",
+          "description": "Farbe und Transparenz des Hintergrunds."
+        },
+        "showProgressBar": {
+          "name": "Fortschrittsbalken",
+          "description": "Zeigt den Ladebalken unter dem Text an."
+        },
+        "barThickness": {
+          "name": "Balkendicke",
+          "description": "Höhe des Balkens in Pixeln."
+        },
+        "dynamicBarColor": {
+          "name": "Farbverlauf aktiv",
+          "description": "Färbt den Balken stufenlos von Voll bis zur Warnschwelle."
+        },
+        "barFullColor": {
+          "name": "Balken: Voll",
+          "description": "Farbe des Balkens bei vollem Totem."
+        },
+        "barEmptyColor": {
+          "name": "Balken: Warnschwelle",
+          "description": "Farbe des Balkens ab der eingestellten Warnschwelle."
+        },
+        "barColor": {
+          "name": "Balken: Feste Farbe",
+          "description": "Farbe des Balkens, wenn der Farbverlauf aus ist."
+        },
+        "resetToDefaults": {
+          "name": "Standard wiederherstellen",
+          "description": "Setzt alle Widget-Einstellungen auf den Standard zurück.",
+          "text": "Zurücksetzen"
+        }
       }
     },
     "warning": {
-      "low_charge": "Your totem has dropped below %s!",
-      "subtitle": "Flight power low (%s)"
+      "low_charge": "Dein Totem ist unter %s gefallen!",
+      "subtitle": "Flugkraft knapp (%s)"
     }
   }
 }
