@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.balthasarbh.de/FlyTotem-Totem.jpeg" alt="FlyTotem Banner" width="100%" />
+<img src="https://cdn.balthasarbh.de/FlyTotem-Totem.jpeg" alt="Banner" width="100%" />
 
 # 🪶 FlyTotem
 
